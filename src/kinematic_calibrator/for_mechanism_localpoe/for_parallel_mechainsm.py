@@ -31,7 +31,7 @@ from kinematic_calibrator.for_mechanism_localpoe.for_serial_mechanism import (
 
 @beartype
 class LimbKinematicCalibrator[T: Limb](SerialKinematicCalibrator[T]):
-    def _calculate_gamma(
+    def _calculate_gamma(  # ty: ignore[incompatible-method-override]
         self, localposes: NDArray_N_M_4_4, null_spaces_of_Jump: NDArray_N_6_M
     ) -> NDArray_2D:
 
@@ -322,7 +322,7 @@ class LimbKinematicCalibrator[T: Limb](SerialKinematicCalibrator[T]):
         mechanism_index: int = -1,
     ) -> NDArray_6_1: ...
 
-    def calculate_error(
+    def calculate_error(  # ty: ignore[incompatible-method-override]
         self,
         ctrl_ideal: NDArray_1D | Iterable[RealScalar],
         actual_pose: SE3 | NDArray_4_4,
@@ -365,7 +365,7 @@ class LimbKinematicCalibrator[T: Limb](SerialKinematicCalibrator[T]):
 
         return Twist(error)
 
-    def calculate_errorb(
+    def calculate_errorb(  # ty: ignore[incompatible-method-override]
         self,
         ctrls_ideal: NDArray_2D | Iterable[NDArray_1D | Iterable[RealScalar]],
         actual_poses: NDArray_N_4_4,
@@ -403,7 +403,7 @@ class LimbKinematicCalibrator[T: Limb](SerialKinematicCalibrator[T]):
 
         return errors
 
-    def calibrate(
+    def calibrate(  # ty: ignore[lost-keyword-for-regular-parameter]
         self,
         ctrls_ideal: NDArray_2D | Iterable[NDArray_1D | Iterable[RealScalar]],
         actual_poses: NDArray_N_4_4,

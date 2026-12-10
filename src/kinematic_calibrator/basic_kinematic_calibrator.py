@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
+from typing import Any
 
 import numpy as np
 from beartype import beartype
@@ -24,31 +25,37 @@ class BasicKinematicCalibrator[T](ABC):
         self.history_mechanisms.append(mechanism)
 
     @abstractmethod
-    def calculate_error(self):
+    def calculate_error(self, *args: Any, **kwargs: Any) -> Any:
         pass
 
     @abstractmethod
-    def calculate_errorb(self):
+    def calculate_errorb(self, *args: Any, **kwargs: Any) -> Any:
         pass
 
     @abstractmethod
-    def calibrate(self):
+    def calibrate(self, *args: Any, **kwargs: Any) -> Any:
         pass
 
     def evaluate(
         self,
         ctrls: Iterable[Iterable[NDArray_1D | Iterable[RealScalar]]],
         actual_poses: NDArray_N_4_4,
+        evaluate_idx: list[int] | None = None,
     ) -> tuple[NDArray_1D, NDArray_1D]:
 
         actual_poses = SE3.reshapeb(actual_poses)
 
-        num = len(self.history_mechanisms)
+        if evaluate_idx is None:
+            evaluate_idx = list(range(len(self.history_mechanisms)))
+        num = len(evaluate_idx)
+
         orient_errors = np.zeros(num)
         position_errors = np.zeros(num)
 
-        for i in range(len(self.history_mechanisms)):
-            errors = self.calculate_errorb(ctrls, actual_poses, mechanism_index=i)  # type: ignore
+        for i in range(num):
+            errors = self.calculate_errorb(
+                ctrls, actual_poses, mechanism_index=evaluate_idx[i]
+            )
             orient_errors[i] = np.mean(np.linalg.norm(errors[:, :3], axis=1))
             position_errors[i] = np.mean(np.linalg.norm(errors[:, 3:], axis=1))
 
