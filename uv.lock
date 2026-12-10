@@ -37,7 +37,7 @@ requires-dist = [{ name = "lieink", git = "ssh://git@github.com/Huang-Zhenkai/li
 [[package]]
 name = "lieink"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/Huang-Zhenkai/lieink.git#24443b374ecfc971ae517e8d41e458358f310314" }
+source = { git = "ssh://git@github.com/Huang-Zhenkai/lieink.git#14d3ec68651dffe69dd79b9bf242cd8a15805cd1" }
 dependencies = [
     { name = "beartype" },
     { name = "jaxtyping" },
